@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+:root {
+  /* Typography: Plus Jakarta Sans (Display/Headings) + SF Pro (UI/Body) */
+  --font-display: var(--font-jakarta), -apple-system, BlinkMacSystemFont,
+    "SF Pro Display", "SF Pro", system-ui, sans-serif;
+  --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "SF Pro", var(--font-jakarta), system-ui, sans-serif;
+  --font-mono-code: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
+    monospace;
+
+  /* Taste Skill 2.6 Material Palette — Pressed Linen Ground, Cotton Paper, Deep Ink & Focal Cobalt */
+  --background: #f6f6f3;
+  --foreground: #11181c;
+  --card: #ffffff;
+  --card-foreground: #11181c;
+  --popover: #ffffff;
+  --popover-foreground: #11181c;
+  --primary: #11181c;
+  --primary-foreground: #ffffff;
+  --accent-brand: #0b6bcb;
+  --accent-brand-foreground: #ffffff;
+  --secondary: #eef0ee;
+  --secondary-foreground: #11181c;
+  --muted: #f0f1ee;
+  --muted-foreground: #636d77;
+  --accent: #edf4fc;
+  --accent-foreground: #0b6bcb;
+  --destructive: #c62828;
+  --destructive-foreground: #ffffff;
+  --border: rgba(17, 24, 28, 0.1);
+  --input: rgba(17, 24, 28, 0.16);
+  --ring: #0b6bcb;
+  --radius: 0.625rem;
+}
+
+@theme inline {
+  --font-sans: var(--font-ui);
+  --font-heading: var(--font-display);
+  --font-mono: var(--font-mono-code);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-brand: var(--accent-brand);
+  --color-brand-foreground: var(--accent-brand-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 3px);
+  --radius-md: calc(var(--radius) - 1px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+* {
+  border-color: var(--border);
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-ui);
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Display & Heading Craft — Plus Jakarta Sans, no synthetic bold/italic, balanced line breaks */
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display);
+  font-synthesis: none;
+  letter-spacing: -0.022em;
+}
+
+h1,
+h2 {
+  text-wrap: balance;
+}
+
+/* Tabular figures for Rupiah, weights, counts, and timestamps */
+.tabular-nums {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Paper Receipt Tactile Shadow (Highlight, Core, Contact) */
+.paper-ticket {
+  background: linear-gradient(180deg, #ffffff 0%, #fcfcfa 100%);
+  border: 1px solid rgba(17, 24, 28, 0.11);
+  box-shadow:
+    0 1px 2px rgba(17, 24, 28, 0.06),
+    0 14px 32px -12px rgba(17, 24, 28, 0.12);
+}
+
+/* =====================================================
+   THERMAL RECEIPT PRINT OPTIMIZATION (58mm / 80mm / PDF)
+   ===================================================== */
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+  }
+
+  #thermal-receipt {
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 auto !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
